@@ -60,7 +60,7 @@ out/target/product/flourite/recovery.img
 
 ## Warnings
 
-- Recovery images cannot be hot-booted on this device (`fastboot boot recovery.img` is not supported). Flash the recovery image to its partition, or use OrangeFox to flash the ROM zip.
+- Recovery images cannot be hot-booted on this device (`fastboot boot recovery.img` is not supported). Use an installed [OrangeFox recovery](https://xdaforums.com/t/recovery-unofficial-flourite-15-orangefox-recovery-project.4793303/) to flash the ROM zip, or flash the recovery image to its recovery partition.
 - Do not flash `persist`, `modemst1/2`, `fsg` or `fsc`.
 - Do not relock the bootloader.
 - Builds use test keys. Keep a signed stock rescue package and a full data backup.
