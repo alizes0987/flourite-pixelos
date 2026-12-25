@@ -49,6 +49,21 @@ Output:
 out/target/product/flourite/PixelOS_flourite-*.zip
 out/target/product/flourite/recovery.img
 ```
+## Installation
+
+```bash
+fastboot flash recovery recovery.img
+fastboot reboot recovery
+adb sideload PixelOS_flourite-17.0-20261225-0017.zip
+```
+
+In recovery choose Apply update -> Apply from ADB. For the first installation,
+format data/factory reset. Flashing recovery replaces any existing
+OrangeFox/user recovery; keep the OrangeFox image if you want to restore it.
+
+Do not use `fastboot boot recovery.img`; recovery images cannot be hot-booted
+on this device. OrangeFox/TWRP is not guaranteed to install this payload OTA
+package.
 
 ## Changes in this tree
 
@@ -60,8 +75,10 @@ out/target/product/flourite/recovery.img
 
 ## Warnings
 
-- Recovery images cannot be hot-booted on this device (`fastboot boot recovery.img` is not supported). Use an installed [OrangeFox recovery](https://xdaforums.com/t/recovery-unofficial-flourite-15-orangefox-recovery-project.4793303/) to flash the ROM zip, or flash the recovery image to its recovery partition.
-- Do not flash `persist`, `modemst1/2`, `fsg` or `fsc`.
+- Do not use `fastboot boot recovery.img`; recovery images cannot be hot-booted on this device.
+- The ROM zip is a payload-based AOSP OTA package. OrangeFox/TWRP is not guaranteed to install it; use the PixelOS recovery image.
+- **Firmware warning:** the OTA payload includes firmware/bootloader partitions (abl, xbl, xbl_config, tz, keymaster, devcfg, etc.) extracted from OS3.0.306/OS3.0.318. Do not flash it on a device running HyperOS 4 (OS4) firmware unless anti-rollback compatibility is confirmed; it may downgrade firmware and fail or brick.
+- Modem/baseband partitions (`modem`, `modemst1/2`, `fsg`, `fsc`) and `persist` are NOT included in the OTA.
 - Do not relock the bootloader.
 - Builds use test keys. Keep a signed stock rescue package and a full data backup.
 - `out/`, extracted firmware dumps and `vendor/xiaomi/flourite` blobs are not committed.
