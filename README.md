@@ -60,8 +60,8 @@ out/target/product/flourite/recovery.img
 
 ## Warnings
 
+- Recovery images cannot be hot-booted on this device (`fastboot boot recovery.img` is not supported). Flash the recovery image to its partition, or use OrangeFox to flash the ROM zip.
 - Do not flash `persist`, `modemst1/2`, `fsg` or `fsc`.
 - Do not relock the bootloader.
 - Builds use test keys. Keep a signed stock rescue package and a full data backup.
 - `out/`, extracted firmware dumps and `vendor/xiaomi/flourite` blobs are not committed.
-      
