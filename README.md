@@ -16,8 +16,10 @@ Status: builds a flashable zip; on-device boot and hardware support are not yet 
 ```bash
 repo init -u https://github.com/PixelOS-AOSP/android_manifest.git -b seventeen --git-lfs
 mkdir -p .repo/local_manifests
-cp local_manifests/flourite.xml .repo/local_manifests/
+curl -L -o .repo/local_manifests/flourite.xml \
+  https://raw.githubusercontent.com/alizes0987/flourite-pixelos/main/local_manifests/flourite.xml
 repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
+  
 ```
 
 ## Extract vendor blobs
