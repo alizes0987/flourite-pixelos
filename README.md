@@ -54,9 +54,10 @@ out/target/product/flourite/recovery.img
 ```bash
 fastboot flash recovery recovery.img
 fastboot reboot recovery
-adb sideload PixelOS_flourite-17.0-20261225-0017.zip
+adb sideload PixelOS_flourite-*.zip
 ```
 
+Download `recovery.img` from the same release page.
 In recovery choose Apply update -> Apply from ADB. For the first installation,
 format data/factory reset. Flashing recovery replaces any existing
 OrangeFox/user recovery; keep the OrangeFox image if you want to restore it.
