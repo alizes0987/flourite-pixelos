@@ -6,6 +6,7 @@ Status: builds a flashable zip; on-device boot and hardware support are not yet 
 
 ## Requirements
 
+- `git-lfs` installed (needed by `repo init --git-lfs`)
 - PixelOS `seventeen` source tree
 - Stock firmware dumps `OS3.0.306.0.WPRMIXM` (global) and `OS3.0.318.0.WPRCNXM` (China):
   https://github.com/xiaomi-flourite-sm7635/firmware_xiaomi_flourite/releases/tag/global-306-cn-318
@@ -19,7 +20,6 @@ mkdir -p .repo/local_manifests
 curl -L -o .repo/local_manifests/flourite.xml \
   https://raw.githubusercontent.com/alizes0987/flourite-pixelos/main/local_manifests/flourite.xml
 repo sync -c -j4 --force-sync --no-clone-bundle --no-tags
-  
 ```
 
 ## Extract vendor blobs
@@ -57,7 +57,8 @@ fastboot reboot recovery
 adb sideload PixelOS_flourite-*.zip
 ```
 
-Download `recovery.img` from the same release page.
+Download `recovery.img` and the split ROM zip parts from the same release page.
+Merge the parts first and verify `SHA256SUMS` before flashing.
 In recovery choose Apply update -> Apply from ADB. For the first installation,
 format data/factory reset. Flashing recovery replaces any existing
 OrangeFox/user recovery; keep the OrangeFox image if you want to restore it.
