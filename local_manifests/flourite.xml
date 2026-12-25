@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+    <remote name="gh" fetch="https://github.com/alizes0987" />
+    <remote name="flourite" fetch="https://github.com/xiaomi-flourite-sm7635" />
+    <remote name="pixelos" fetch="https://github.com/PixelOS-AOSP" />
+
+    <project path="device/xiaomi/flourite"
+                 name="android_device_xiaomi_flourite" remote="gh" revision="pixelos" />
+
+    <project path="device/xiaomi/flourite-miuicamera"
+                 name="android_device_xiaomi_flourite-miuicamera" remote="flourite" revision="lineage-24.0" />
+
+    <project path="vendor/xiaomi/flourite-miuicamera"
+                 name="android_vendor_xiaomi_flourite-miuicamera" remote="flourite" revision="lineage-24.0" />
+
+    <project path="hardware/xiaomi"
+                 name="android_hardware_xiaomi" remote="pixelos" revision="seventeen" />
+
+    <project path="kernel/xiaomi/sm7635"
+                 name="android_kernel_xiaomi_sm7635" remote="gh"
+               revision="1d416c8334470e5bf94ce81a122843dab0cfa818" />
+
+    <project path="kernel/xiaomi/flourite-build"
+                 name="android_kernel_xiaomi_flourite-build" remote="gh"
+                 revision="lineage-24.0" />
+
+    <project path="kernel/xiaomi/sm7635-devicetrees"
+                 name="android_kernel_xiaomi_sm7635-devicetrees" remote="flourite"
+                 revision="114324aed5ec9d78052df3d00ca0b60c9f2b95dd" />
+
+    <project path="kernel/xiaomi/flourite-source-modules"
+                 name="android_kernel_xiaomi_sm7635-modules" remote="flourite"
+                 revision="0f5c96ed416c327deccb92dff12b4efcd5581376" />
+</manifest>
