@@ -8,8 +8,7 @@ Status: builds a flashable zip; on-device boot and hardware support are not yet 
 
 - `git-lfs` installed (needed by `repo init --git-lfs`)
 - PixelOS `seventeen` source tree
-- Stock firmware dumps `OS3.0.306.0.WPRMIXM` (global) and `OS3.0.318.0.WPRCNXM` (China):
-  https://github.com/xiaomi-flourite-sm7635/firmware_xiaomi_flourite/releases/tag/global-306-cn-318
+- Stock firmware dumps `OS4.0.1.0.XPRMIXM` (global) and `OS4.0.1.0.XPRCNXM` (China), extracted from the stock OS4 OTA packages
 - About 16 GB RAM (32 GB recommended), Linux host, Android build dependencies
    
 ## Sync
@@ -79,7 +78,8 @@ package.
 
 - Do not use `fastboot boot recovery.img`; recovery images cannot be hot-booted on this device.
 - The ROM zip is a payload-based AOSP OTA package. OrangeFox/TWRP is not guaranteed to install it; use the PixelOS recovery image.
-- **Firmware warning:** the OTA payload includes firmware/bootloader partitions (abl, xbl, xbl_config, tz, keymaster, devcfg, etc.) extracted from OS3.0.306/OS3.0.318. Do not flash it on a device running HyperOS 4 (OS4) firmware unless anti-rollback compatibility is confirmed; it may downgrade firmware and fail or brick.
+- **Firmware note:** the OTA payload firmware partitions match OS4.0.1.0.XPRMIXM. This is not an OS3 downgrade on OS4 devices, but it writes the global OS4 firmware to the device. Do not flash on OS3 firmware unless you accept an OS4 firmware upgrade.
+- The OS3 camera compatibility fixups were removed for the OS4 base; camera functionality is untested.
 - Modem/baseband partitions (`modem`, `modemst1/2`, `fsg`, `fsc`) and `persist` are NOT included in the OTA.
 - Do not relock the bootloader.
 - Builds use test keys. Keep a signed stock rescue package and a full data backup.
