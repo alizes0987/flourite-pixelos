@@ -59,8 +59,7 @@ adb sideload PixelOS_flourite-*.zip
 Download `recovery.img` and the split ROM zip parts from the same release page.
 Merge the parts first and verify `SHA256SUMS` before flashing.
 In recovery choose Apply update -> Apply from ADB. For the first installation,
-format data/factory reset. Flashing recovery replaces any existing
-OrangeFox/user recovery; keep the OrangeFox image if you want to restore it.
+format data/factory reset.
 
 Do not use `fastboot boot recovery.img`; recovery images cannot be hot-booted
 on this device. OrangeFox/TWRP is not guaranteed to install this payload OTA
