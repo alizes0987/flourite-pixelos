@@ -73,6 +73,8 @@ package.
 - Removed duplicated VINTF manifest HAL declarations and a duplicate SELinux genfs entry.
 - Kernel fork adds required UAPI headers and an `extract-cert` workaround for OpenSSL without ENGINE symbols.
 - Kernel build repo pins the updated kernel revision in `sources.json`.
+- Updated the stock firmware base from OS3 to OS4 (global OS4.0.1.0.XPRMIXM + China OS4.0.1.0.XPRCNXM).
+- Added OS4 WFD parser/session libraries and removed obsolete OS3 camera fixups and missing blobs.
 
 ## Warnings
 
