@@ -3,10 +3,10 @@
     <remote name="gh" fetch="https://github.com/alizes0987" />
     <remote name="flourite" fetch="https://github.com/xiaomi-flourite-sm7635" />
     <remote name="pixelos" fetch="https://github.com/PixelOS-AOSP" />
-
+    
     <project path="device/xiaomi/flourite"
-                 name="android_device_xiaomi_flourite" remote="gh" revision="pixelos" />
-
+                 name="android_device_xiaomi_flourite" remote="gh" revision="pixelos-os4" />
+    
     <project path="device/xiaomi/flourite-miuicamera"
                  name="android_device_xiaomi_flourite-miuicamera" remote="flourite" revision="lineage-24.0" />
 
